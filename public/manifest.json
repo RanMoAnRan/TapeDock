@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "TapeDock",
+  "version": "0.5.0",
+  "description": "轻量纯本地 A 股侧栏看盘：大盘指数、自选分组、迷你分时、多周期K线、持仓盈亏、后台条件预警与一键摸鱼伪装。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://qt.gtimg.cn/*",
+    "https://web.ifzq.gtimg.cn/*",
+    "https://smartbox.gtimg.cn/*",
+    "https://proxy.finance.qq.com/*",
+    "https://searchapi.eastmoney.com/*",
+    "https://push2.eastmoney.com/*",
+    "https://pushguest.eastmoney.com/*",
+    "https://push2his.eastmoney.com/*",
+    "https://fundsuggest.eastmoney.com/*",
+    "https://fundmobapi.eastmoney.com/*",
+    "https://datacenter-web.eastmoney.com/*",
+    "https://np-anotice-stock.eastmoney.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content-stealth-hover.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "打开 TapeDock",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "toggle-boss-mode": {
+      "suggested_key": {
+        "default": "Alt+B",
+        "mac": "Alt+B"
+      },
+      "description": "一键切换老板键伪装视图"
+    }
+  }
+}

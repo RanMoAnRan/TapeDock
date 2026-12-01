@@ -1,0 +1,157 @@
+.stock-events {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.stock-events-head {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stock-events-heading,
+.stock-events-range,
+.stock-events-date,
+.stock-events-footer,
+.stock-events-warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stock-events-kicker {
+  color: var(--accent);
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.stock-events-heading h1 {
+  margin: 2px 0 0;
+  font-size: 1.58em;
+  line-height: 1.25;
+}
+
+.stock-events-range {
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.stock-events-switch {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.stock-events-switch button {
+  border: 0;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.stock-events-switch button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--border);
+  font-weight: 650;
+}
+
+.stock-events-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.stock-events-filters button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.stock-events-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.stock-events-warning {
+  padding: 6px 12px;
+  background: var(--warn-bg);
+  color: var(--text-secondary);
+  font-size: 0.9em;
+}
+
+.stock-events-date {
+  position: sticky;
+  top: 0;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 6px 12px;
+  background: var(--bg);
+  border-block: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.9em;
+}
+
+.stock-events-date time { color: var(--text); }
+.stock-events-today { color: var(--accent); }
+.stock-events-tally { margin-left: auto; color: var(--muted); font-weight: 400; }
+.stock-events-day ul { margin: 0; padding: 0 12px; list-style: none; }
+
+.stock-events-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.stock-events-row + .stock-events-row { border-top: 1px solid var(--border); }
+.stock-events-entry { min-width: 0; overflow-wrap: anywhere; }
+
+.stock-events-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.stock-events-name { color: var(--text-secondary); }
+.stock-events-tag { padding: 1px 5px; border-radius: 4px; background: var(--flat-bg); color: var(--text-secondary); }
+.stock-events-tag[data-kind='earnings'] { color: var(--accent); }
+.stock-events-tag[data-kind='unlock'] { color: var(--text-secondary); background: var(--warn-bg); }
+[data-stealth='true'] .stock-events-tag { background: var(--flat-bg); }
+
+.stock-events-detail,
+.stock-events-pending,
+.stock-events-footer {
+  color: var(--muted);
+  font-size: 0.88em;
+}
+
+.stock-events-pending { flex-shrink: 0; }
+
+.stock-events-row a {
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+.stock-events-row a:hover { background: var(--surface-hover); }
+.stock-events-footer { flex-wrap: wrap; padding: 7px 12px; border-top: 1px solid var(--border); }
